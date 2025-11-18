@@ -12,11 +12,11 @@ export function useTogglePostLike(callback?: UseMutationCallback) {
     // onMutate 에서는 mutate 함수의 매개변수를 받을 수 있다.
     onMutate: async ({ postId }) => {
       // 캐시를 업데이트해서 렌더링 시켜줌.
-      // 쿼리를 가져오기 중지 : key 값을 이용함.
+      // 쿼리를 가져오기 중질 : key 값을 이용함.
       await queryClient.cancelQueries({
         queryKey: QUERY_KEYS.posts.byId(postId),
       });
-      // 이전에 값을 보관해줌. 오류시 복원의 용도로 활용, 제네릭 타입을 동적으로 정의하는 것
+      // 이전에 값을 보관해줌. 오류시 복원의 용도로 활용
       const prevPost = queryClient.getQueryData<Post>(
         QUERY_KEYS.posts.byId(postId)
       );
@@ -38,13 +38,14 @@ export function useTogglePostLike(callback?: UseMutationCallback) {
       if (callback?.onSuccess) callback.onSuccess();
     },
     onError: (error, _, context) => {
-      // 타입 좁히기로 잘 접근해줌
+      // 타입 좁히기로 잘 접근해줌.
       if (context && context?.prevPost) {
         queryClient.setQueryData<Post>(
           QUERY_KEYS.posts.byId(context.prevPost.id),
           context.prevPost
         );
       }
+
       if (callback?.onError) callback.onError(error);
     },
   });

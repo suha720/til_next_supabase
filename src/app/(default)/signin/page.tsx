@@ -1,15 +1,26 @@
 'use client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useSignInWithGoogle } from '@/hooks/auth/useSignInWithGoogle';
-import { useSignInWithKakao } from '@/hooks/auth/useSignInWithKakao';
-import { useSignInWithPassword } from '@/hooks/auth/useSignInWithPassword';
+import { useSignInWithGoogle } from '@/hooks/mutations/auth/useSignInWithGoogle';
+import { useSignInWithKakao } from '@/hooks/mutations/auth/useSignInWithKakao';
+import { useSignInWithPassword } from '@/hooks/mutations/auth/useSignInWithPassword';
 import { getErrorMessage } from '@/lib/error';
 import Link from 'next/link';
-import { useState } from 'react';
 import { toast } from 'sonner';
 
+import { useSession } from '@/stores/session';
+import { redirect } from 'next/navigation';
+import { useEffect, useState } from 'react';
+
 function SignIn() {
+  // 이미 로그인된 사용자는 홈으로 리다이렉트
+  const session = useSession();
+  useEffect(() => {
+    if (session) {
+      redirect('/');
+    }
+  }, [session]);
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 

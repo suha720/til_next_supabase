@@ -8,10 +8,10 @@ import { useInfinitePostData } from '@/hooks/queries/useInfinitePostData';
 import { useEffect } from 'react';
 import { useInView } from 'react-intersection-observer';
 
-export default function PostFeed() {
+export default function PostFeed({ authorId }: { authorId?: string }) {
   // 무한 루프 API 호출 (fetchNextPage 추가)
   const { data, error, isPending, fetchNextPage, isFetchingNextPage } =
-    useInfinitePostData();
+    useInfinitePostData(authorId);
   // intersectionObserver 레퍼런스
   const { ref, inView } = useInView();
   // 데이터 추가 관리
@@ -25,7 +25,7 @@ export default function PostFeed() {
   if (isPending) return <Loader />;
   return (
     <div className='flex flex-col gap-10'>
-      {data.pages?.map(page =>
+      {data?.pages.map(page =>
         page.map(postId => <PostItem key={postId} postId={postId} />)
       )}
       {isFetchingNextPage && <Loader />}

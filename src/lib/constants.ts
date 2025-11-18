@@ -11,8 +11,10 @@ export const QUERY_KEYS = {
     all: ['posts'],
     list: ['posts', 'list'],
     byId: (postId: number) => ['posts', 'byId', postId],
+    // 추가됨
+    userList: (userId: string) => ['posts', 'userList', userId],
   },
 };
 
-// 버킷 이름 : Supabase Stroage 저장소
+// 버킷 이름 : Supabase Storage
 export const BUCKET_NAME = 'uploads';

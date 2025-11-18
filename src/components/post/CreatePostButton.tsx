@@ -4,7 +4,6 @@ import { PlusCircle } from 'lucide-react';
 
 export function CreatePostButton() {
   const openPostEditorModal = useOpenCreatePostModal();
-
   return (
     <div
       onClick={openPostEditorModal}
