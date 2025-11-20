@@ -24,6 +24,19 @@ export type InsertLikeEntity = Database['public']['Tables']['likes']['Insert'];
 export type UpdateLikeEntity = Database['public']['Tables']['likes']['Update'];
 export type LikeTableEntity = Database['public']['Tables']['likes'];
 
+// 댓글
+export type CommentEntity = Database['public']['Tables']['comments']['Row'];
+export type InsertCommentEntity =
+  Database['public']['Tables']['comments']['Insert'];
+export type UpdateCommentEntity =
+  Database['public']['Tables']['comments']['Update'];
+export type CommentTableEntity = Database['public']['Tables']['comments'];
+
+// 댓글과 프로필 타입 조합
+export type Comment = CommentEntity & {
+  author: ProfileEntity;
+};
+
 export type UseMutationCallback = {
   onError?: (error: Error) => void;
   onSuccess?: () => void;

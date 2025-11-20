@@ -11,15 +11,13 @@ interface SessionProviderProps {
 }
 export default function SessionProvider({ children }: SessionProviderProps) {
   const session = useSession();
-
   const setSession = useSetSession();
   const isSessionLoaded = useSessionLoaded();
   const { data: profile, isLoading: isProfileLoading } = useProfileData(
     session?.user.id
   );
-
   useEffect(() => {
-    // 사용자가 로그인, 로그아웃 하면 자동실행 이벤트 핸들러
+    // 사용자가 로그인, 로그아웃을 하면 자동실행 이벤트 핸들러
     supabase.auth.onAuthStateChange((event, session) => {
       setSession(session);
       // 로그아웃 진행시에는
@@ -31,6 +29,5 @@ export default function SessionProvider({ children }: SessionProviderProps) {
 
   if (!isSessionLoaded) return <GlobalLoading />;
   if (isProfileLoading) return <GlobalLoading />;
-
   return <div>{children}</div>;
 }
