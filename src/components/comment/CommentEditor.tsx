@@ -17,14 +17,23 @@ type EditMode = {
   initialContent: string;
   onClose: () => void;
 };
+type ReplyMode = {
+  type: 'REPLY';
+  postId: number;
+  parentCommentId: number;
+  rootCommentId: number; // 추가
+  onClose: () => void;
+};
 
-type Props = CreateMode | EditMode;
+type Props = CreateMode | EditMode | ReplyMode;
 
 export default function CommentEditor(props: Props) {
   const { mutate: createComment, isPending: isCreateCommentPending } =
     useCreateComment({
       onSuccess: () => {
         setContent('');
+        // 대댓글 창이 보이면 닫아준다.
+        if (props.type === 'REPLY') props.onClose();
       },
       onError: error => {
         toast.error('댓글 추가에 실패하였습니다.', {
@@ -32,7 +41,6 @@ export default function CommentEditor(props: Props) {
         });
       },
     });
-
   const { mutate: updateComment, isPending: isUpdateCommentPending } =
     useUpdateComment({
       onSuccess: () => {
@@ -61,10 +69,17 @@ export default function CommentEditor(props: Props) {
         postId: props.postId,
         content,
       });
-    } else {
+    } else if (props.type === 'EDIT') {
       updateComment({
         id: props.commentId,
         content,
+      });
+    } else if (props.type === 'REPLY') {
+      createComment({
+        postId: props.postId,
+        content: content,
+        parentCommentId: props.parentCommentId,
+        rootCommentId: props.rootCommentId, // 추가
       });
     }
   };
@@ -80,12 +95,12 @@ export default function CommentEditor(props: Props) {
       />
 
       <div className='flex justify-end gap-2'>
-        {props.type === 'EDIT' && (
+        {(props.type === 'EDIT' || props.type === 'REPLY') && (
           <Button onClick={() => props.onClose()}>취소</Button>
         )}
 
         <Button disabled={isPending} onClick={handleSaveComment}>
-          {props.type === 'CREATE' ? '작성' : '수정'}
+          {props.type === 'EDIT' ? '수정' : '작성'}
         </Button>
       </div>
     </div>
