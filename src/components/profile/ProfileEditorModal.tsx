@@ -90,7 +90,8 @@ export default function ProfileEditorModal() {
   useEffect(() => {
     if (isOpen && profile) {
       setNickName(profile.nickname);
-      setBio(profile.bio ?? '');
+      setBio(profile.bio);
+      // setBio(profile.bio ?? '');
       setAvartarImage(null);
     }
   }, [profile, isOpen]);
